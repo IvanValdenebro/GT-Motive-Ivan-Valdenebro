@@ -1,0 +1,29 @@
+<section class="container">
+  <mat-form-field appearance="outline" class="search">
+    <mat-label>Buscar marca</mat-label>
+    <input matInput #text type="text" (input)="searchTerm.set(text.value)" placeholder="ejemplo: Ford" />
+  </mat-form-field>
+
+  <!--Las nuevas directivas para el lazyloading-->
+  @defer (when !store.loading()) {
+    <!--Esto no sabía que existía, lo solía hacer con llamadas paginadas y con defer onViewPort, pero como 
+    se trae todos los datos he visto esta opción-->
+    <cdk-virtual-scroll-viewport itemSize="56" class="viewport">
+      <mat-nav-list>
+        <a class="item"
+          mat-list-item
+          *cdkVirtualFor="let brand of store.filteredBrands(); trackBy: trackByMakeId"
+          [routerLink]="['/brands']"
+          [queryParams]="{ makeId: brand.Make_ID, name: brand.Make_Name }"
+        >
+          {{ brand.Make_Name }}
+        </a>
+      </mat-nav-list>
+    </cdk-virtual-scroll-viewport>
+    <!--Lo que se muestra mientras aún no están los datos-->
+  } @placeholder {
+    <div class="center">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  }
+</section>

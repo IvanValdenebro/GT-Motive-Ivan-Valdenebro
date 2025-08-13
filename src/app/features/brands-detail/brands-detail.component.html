@@ -1,0 +1,43 @@
+<div class="container">
+  <a routerLink="/brands-list" class="back-link">← Volver</a>
+
+  <h2 class="title">{{ name }}</h2>
+
+  @if (store.detailsLoading()) {
+    <div class="center"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else {
+    <div class="types">
+      <mat-card>
+        <mat-card-title>Tipos de vehículos</mat-card-title>
+        <mat-card-content>
+          @if (store.vehicleTypes().length === 0) {
+            <p>No se encontraron tipos.</p>
+          } @else {
+            <mat-chip-set>
+              @for (t of store.vehicleTypes(); track t.VehicleTypeId) {
+                <mat-chip>{{ t.VehicleTypeName }}</mat-chip>
+              }
+            </mat-chip-set>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="models">
+      <mat-card>
+        <mat-card-title>Modelos</mat-card-title>
+        <mat-card-content>
+          @if (store.models().length === 0) {
+            <p>No se encontraron modelos.</p>
+          } @else {
+            <mat-nav-list>
+              @for (m of store.models(); track m.Model_ID) {
+                <mat-list-item>{{ m.Model_Name }}</mat-list-item>
+              }
+            </mat-nav-list>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>
